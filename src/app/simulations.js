@@ -8,6 +8,7 @@ import {
   ConvolutionPreview, FourierPreview, FunctionPreview, VectorFieldPreview,
 } from '../components/previews/previews.jsx'
 import ExplorerPage from '../pages/ExplorerPage.jsx'
+import ConvolutionPage from '../pages/ConvolutionPage.jsx'
 import FourierPage from '../pages/FourierPage.jsx'
 
 export const SIMULATIONS = [
@@ -35,7 +36,9 @@ export const SIMULATIONS = [
     id: 'convolution',
     title: 'Convolution',
     summary: 'Slide one function across another and watch the area of overlap accumulate into a new curve.',
-    status: 'soon',
+    status: 'available',
+    path: '/convolution',
+    Page: ConvolutionPage,
     Preview: ConvolutionPreview,
   },
   {

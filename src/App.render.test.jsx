@@ -22,11 +22,13 @@ describe('App (homepage)', () => {
   it('links to the Fourier Series from its card and the navigation', () => {
     expect(html.match(/href="#\/fourier"/g).length).toBeGreaterThanOrEqual(2)
   })
-  it('marks the two unfinished simulations as coming soon', () => {
-    expect(html.match(/Coming soon/g)).toHaveLength(2)
+  it('links to Convolution from its card and the navigation', () => {
+    expect(html.match(/href="#\/convolution"/g).length).toBeGreaterThanOrEqual(2)
   })
-  it('has no link for unfinished simulations', () => {
-    expect(html).not.toContain('href="#/convolution"')
+  it('marks the one unfinished simulation as coming soon', () => {
+    expect(html.match(/Coming soon/g)).toHaveLength(1)
+  })
+  it('has no link for the unfinished simulation', () => {
     expect(html).not.toContain('href="#/vector-fields"')
   })
 })

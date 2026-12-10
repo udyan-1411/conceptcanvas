@@ -19,9 +19,9 @@ function SiteHeader({ path }) {
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-rule bg-paper px-5 md:px-8">
       <a href="#/" className="flex items-center gap-3">
         <LogoMark />
-        <span className="font-display text-xl tracking-tight">ConceptCanvas</span>
+        <span className="hidden font-display text-xl tracking-tight sm:inline">ConceptCanvas</span>
       </a>
-      <nav aria-label="Main" className="flex items-center gap-6 text-sm">
+      <nav aria-label="Main" className="flex items-center gap-4 text-sm sm:gap-6">
         {NAV_ITEMS.map((item) => {
           const active = item.path === path
           return (
