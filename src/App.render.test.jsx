@@ -19,10 +19,14 @@ describe('App (homepage)', () => {
     }
     expect(html.match(/<svg/g).length).toBeGreaterThanOrEqual(6) // hero + 4 previews + logo
   })
-  it('marks the three unfinished simulations as coming soon', () => {
-    expect(html.match(/Coming soon/g)).toHaveLength(3)
+  it('links to the Fourier Series from its card and the navigation', () => {
+    expect(html.match(/href="#\/fourier"/g).length).toBeGreaterThanOrEqual(2)
+  })
+  it('marks the two unfinished simulations as coming soon', () => {
+    expect(html.match(/Coming soon/g)).toHaveLength(2)
   })
   it('has no link for unfinished simulations', () => {
-    expect(html).not.toContain('href="#/fourier"')
+    expect(html).not.toContain('href="#/convolution"')
+    expect(html).not.toContain('href="#/vector-fields"')
   })
 })

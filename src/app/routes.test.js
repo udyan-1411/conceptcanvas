@@ -17,10 +17,13 @@ describe('findSimulationByPath', () => {
     expect(findSimulationByPath('/explorer').id).toBe('explorer')
     expect(findSimulationByPath('/explorer/').id).toBe('explorer')
   })
+  it('finds the Fourier visualiser', () => {
+    expect(findSimulationByPath('/fourier').id).toBe('fourier')
+  })
   it('returns null for the homepage, unknown pages and "coming soon" simulations', () => {
     expect(findSimulationByPath('/')).toBeNull()
     expect(findSimulationByPath('/nope')).toBeNull()
-    expect(findSimulationByPath('/fourier')).toBeNull()
+    expect(findSimulationByPath('/convolution')).toBeNull()
   })
 })
 
@@ -38,8 +41,8 @@ describe('simulation registry', () => {
       expect(typeof s.Page).toBe('function')
     }
   })
-  it('lists Fourier, Convolution and Vector Fields as coming soon', () => {
+  it('lists Convolution and Vector Fields as coming soon', () => {
     const soon = SIMULATIONS.filter((s) => s.status === 'soon').map((s) => s.title)
-    expect(soon).toEqual(['Fourier Series', 'Convolution', 'Vector Fields'])
+    expect(soon).toEqual(['Convolution', 'Vector Fields'])
   })
 })

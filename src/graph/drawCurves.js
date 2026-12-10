@@ -16,7 +16,7 @@ const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
 export function drawCurves(ctx, size, view, functions, theme) {
   const bounds = visibleBounds(view, size)
 
-  ctx.lineWidth = theme.curveWidth
+
   ctx.lineJoin = 'round'
   ctx.lineCap = 'round'
 
@@ -42,6 +42,9 @@ export function drawCurves(ctx, size, view, functions, theme) {
       })
     }
     ctx.strokeStyle = fn.color ?? paletteColor(theme, index)
+    ctx.lineWidth = fn.width ?? theme.curveWidth
+    ctx.globalAlpha = fn.opacity ?? 1
+    ctx.setLineDash(fn.dash ?? [])
     ctx.stroke()
   })
 }

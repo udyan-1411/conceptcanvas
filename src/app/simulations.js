@@ -8,6 +8,7 @@ import {
   ConvolutionPreview, FourierPreview, FunctionPreview, VectorFieldPreview,
 } from '../components/previews/previews.jsx'
 import ExplorerPage from '../pages/ExplorerPage.jsx'
+import FourierPage from '../pages/FourierPage.jsx'
 
 export const SIMULATIONS = [
   {
@@ -23,8 +24,11 @@ export const SIMULATIONS = [
   {
     id: 'fourier',
     title: 'Fourier Series',
+    navLabel: 'Fourier',
     summary: 'Build a square wave out of sines, one harmonic at a time, and watch the approximation sharpen.',
-    status: 'soon',
+    status: 'available',
+    path: '/fourier',
+    Page: FourierPage,
     Preview: FourierPreview,
   },
   {
