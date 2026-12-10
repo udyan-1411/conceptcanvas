@@ -15,7 +15,7 @@ export default function HomePage() {
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:grid-cols-2 md:gap-16 md:px-8 md:py-24">
         <div>
-          <p className="text-xs tracking-widest text-muted uppercase">Interactive STEM learning</p>
+          <p className="text-xs tracking-widest text-muted uppercase">Interactive Mathematics</p>
           <h1 className="mt-5 font-display text-5xl leading-[1.05] tracking-tight md:text-7xl">
             Understand, don’t memorise.
           </h1>
@@ -42,7 +42,7 @@ export default function HomePage() {
           <p className="mt-3 max-w-xl text-muted">
             Each one is built around a single idea, so you can build intuition before the formulas.
           </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {SIMULATIONS.map((simulation) => (
               <SimulationCard key={simulation.id} simulation={simulation} />
             ))}

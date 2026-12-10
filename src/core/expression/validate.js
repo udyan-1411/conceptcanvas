@@ -21,7 +21,14 @@ function multiplicationHint(name) {
   }
   return ''
 }
+const ALIASES = { ln: 'log', lg: 'log10', arcsin: 'asin', arccos: 'acos', arctan: 'atan' }
 
+// "ln" -> "log", "Sin" -> "sin". Returns '' when there is no obvious intended function.
+function suggestSpelling(name) {
+  if (Object.hasOwn(ALIASES, name)) return ALIASES[name]
+  const lower = name.toLowerCase()
+  return lower !== name && ALLOWED_FUNCTIONS.has(lower) && !multiplicationHint(name) ? lower : ''
+}
 /**
  * Walks the parsed expression tree and checks that every node is allowed.
  * It is "default deny": any node type not handled below is rejected.
@@ -96,10 +103,13 @@ export function validateTree(tree, variable = 'x') {
     const arity = ALLOWED_FUNCTIONS.get(name)
 
     if (!arity) {
+      const spelling = suggestSpelling(name)
       throw new ExpressionError(
         'UNKNOWN_FUNCTION',
-        `Unknown function "${name}". ${multiplicationHint(name)}` +
-          `To multiply, write ${name}*(...) with an explicit *.`,
+        spelling
+          ? `Unknown function "${name}". Did you mean ${spelling}(...)?`
+          : `Unknown function "${name}". ${multiplicationHint(name)}` +
+              `To multiply, write ${name}*(...) with an explicit *.`,
       )
     }
     const [min, max] = arity

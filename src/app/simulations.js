@@ -5,10 +5,10 @@
 //   status 'soon'      : shown as a placeholder card, no page yet
 
 import {
-  ConvolutionPreview, FourierPreview, FunctionPreview, VectorFieldPreview,
+  ConvolutionPreview, FourierPreview, FunctionPreview,
 } from '../components/previews/previews.jsx'
-import ExplorerPage from '../pages/ExplorerPage.jsx'
 import ConvolutionPage from '../pages/ConvolutionPage.jsx'
+import ExplorerPage from '../pages/ExplorerPage.jsx'
 import FourierPage from '../pages/FourierPage.jsx'
 
 export const SIMULATIONS = [
@@ -16,7 +16,7 @@ export const SIMULATIONS = [
     id: 'explorer',
     title: 'Function Explorer',
     navLabel: 'Explorer',
-    summary: 'Type any equation and every constant in it becomes a slider. See what amplitude, frequency and phase really do.',
+    summary: 'Type an equation and every parameter in it becomes a slider. See what amplitude, frequency and phase really do.',
     status: 'available',
     path: '/explorer',
     Page: ExplorerPage,
@@ -26,7 +26,7 @@ export const SIMULATIONS = [
     id: 'fourier',
     title: 'Fourier Series',
     navLabel: 'Fourier',
-    summary: 'Build a square wave out of sines, one harmonic at a time, and watch the approximation sharpen.',
+    summary: 'Build square, sawtooth and triangle waves out of sines, one harmonic at a time, and watch the approximation sharpen.',
     status: 'available',
     path: '/fourier',
     Page: FourierPage,
@@ -35,17 +35,11 @@ export const SIMULATIONS = [
   {
     id: 'convolution',
     title: 'Convolution',
-    summary: 'Slide one function across another and watch the area of overlap accumulate into a new curve.',
+    navLabel: 'Convolution',
+    summary: 'Flip, shift and multiply two signals: the area of their overlap traces out the convolution.',
     status: 'available',
     path: '/convolution',
     Page: ConvolutionPage,
     Preview: ConvolutionPreview,
-  },
-  {
-    id: 'vector-fields',
-    title: 'Vector Fields',
-    summary: 'See how flow, rotation and spreading emerge from a field of arrows.',
-    status: 'soon',
-    Preview: VectorFieldPreview,
   },
 ]

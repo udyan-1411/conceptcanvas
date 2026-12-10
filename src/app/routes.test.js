@@ -44,8 +44,7 @@ describe('simulation registry', () => {
       expect(typeof s.Page).toBe('function')
     }
   })
-  it('lists only Vector Fields as coming soon', () => {
-    const soon = SIMULATIONS.filter((s) => s.status === 'soon').map((s) => s.title)
-    expect(soon).toEqual(['Vector Fields'])
+  it('has no placeholder simulations', () => {
+    expect(SIMULATIONS.every((s) => s.status === 'available')).toBe(true)
   })
 })

@@ -112,6 +112,11 @@ describe('invalid input', () => {
     expect(result.error.code).toBe('UNKNOWN_FUNCTION')
     expect(result.error.message).toContain('A*sin(...)')
   })
+    it('suggests the right spelling for ln, arcsin and Sin', () => {
+    expect(parseExpression('ln(x)').error.message).toContain('Did you mean log(...)')
+    expect(parseExpression('arcsin(x)').error.message).toContain('asin(...)')
+    expect(parseExpression('Sin(x)').error.message).toContain('sin(...)')
+  })
   it('rejects x(x+1) because x is not a function', () => {
     expect(errorCode('x(x+1)')).toBe('UNKNOWN_FUNCTION')
   })
