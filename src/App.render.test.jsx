@@ -1,0 +1,28 @@
+import { describe, it, expect } from 'vitest'
+import { renderToString } from 'react-dom/server'
+import App from './App.jsx'
+
+// Renders the homepage to HTML (no browser) as a smoke test.
+describe('App (homepage)', () => {
+  const html = renderToString(<App />)
+
+  it('shows the branding and headline', () => {
+    expect(html).toContain('ConceptCanvas')
+    expect(html).toContain('Understand, don’t memorise.')
+  })
+  it('links to the Function Explorer from the hero, a card and the navigation', () => {
+    expect(html.match(/href="#\/explorer"/g).length).toBeGreaterThanOrEqual(3)
+  })
+  it('shows all four simulation cards with illustrations', () => {
+    for (const title of ['Function Explorer', 'Fourier Series', 'Convolution', 'Vector Fields']) {
+      expect(html).toContain(title)
+    }
+    expect(html.match(/<svg/g).length).toBeGreaterThanOrEqual(6) // hero + 4 previews + logo
+  })
+  it('marks the three unfinished simulations as coming soon', () => {
+    expect(html.match(/Coming soon/g)).toHaveLength(3)
+  })
+  it('has no link for unfinished simulations', () => {
+    expect(html).not.toContain('href="#/fourier"')
+  })
+})

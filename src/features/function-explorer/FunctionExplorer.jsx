@@ -15,12 +15,9 @@ export default function FunctionExplorer() {
   const zoomBy = (factor) => setView((v) => zoomAt(v, { width: 1, height: 1 }, 0.5, 0.5, factor))
 
   return (
-    <div className="flex h-dvh flex-col bg-white text-neutral-900 md:flex-row">
+    <div className="flex min-h-0 flex-1 flex-col bg-white text-neutral-900 md:flex-row">
       <aside className="order-2 flex max-h-[50dvh] flex-col gap-7 overflow-y-auto border-t border-neutral-200 p-5 md:order-1 md:max-h-none md:w-[22rem] md:shrink-0 md:border-t-0 md:border-r">
-        <header>
-          <p className="text-xs tracking-widest text-neutral-400 uppercase">ConceptCanvas</p>
-          <h1 className="text-lg font-semibold tracking-tight">Function explorer</h1>
-        </header>
+        <h1 className="font-display text-2xl tracking-tight">Function explorer</h1>
 
         <EquationInput
           text={state.text}

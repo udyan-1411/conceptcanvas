@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+/* Design tokens shared by every page. Tailwind turns them into classes:
+   font-display, font-sans, text-ink, bg-paper, border-rule, text-muted, text-accent ... */
+@theme {
+  --font-display: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #14130f;
+  --color-paper: #faf9f6;
+  --color-rule: #e3e1da;
+  --color-muted: #6b6a63;
+  --color-accent: #2563eb;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Faint graph paper behind illustrations. */
+.bg-grid {
+  background-color: #fff;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-rule) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-rule) 70%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* The hero wave drifts by exactly one period (140 units) so the loop is seamless. */
+@keyframes cc-drift {
+  to {
+    transform: translateX(-140px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cc-drift {
+    animation: cc-drift 9s linear infinite;
+  }
+}
