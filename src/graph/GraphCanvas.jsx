@@ -138,7 +138,7 @@ export default function GraphCanvas({ view, onViewChange, functions, theme = lig
   }, [])
 
   return (
-    <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
+    <div ref={containerRef} className={`overflow-hidden ${className || 'relative'}`}>
       <canvas
         ref={canvasRef}
         role="img"
