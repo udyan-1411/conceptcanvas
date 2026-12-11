@@ -4,7 +4,7 @@
 
 ConceptCanvas is a free, interactive maths learning tool. Instead of staring at a formula, you push and pull on it: change a number, watch the graph respond, and see *why* the formula behaves the way it does. Everything runs in your browser, with no backend, no accounts and no paid services.
 
-**Live site:** [ADD YOUR GITHUB PAGES URL HERE]
+**Live site:** https://udyan-1411.github.io/conceptcanvas/#/
 
 ## Why
 
